@@ -1,3 +1,7 @@
+/* Brightness floor: no text may come out dimmer than about 0.38, counting
+   its gray level times every opacity on it and its ancestors. A stale row's
+   "~" arrival is already at the floor -- see DESIGN.md, "Text brightness
+   floor". */
 .septa-table {
   border-collapse: collapse;
 }

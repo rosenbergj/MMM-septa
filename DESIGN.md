@@ -154,6 +154,19 @@ usable name is running.
 Asking for the *excluded* side of (1) on purpose — the arriving platform at a
 terminus rather than the departing one — isn't supported.
 
+## Text brightness floor
+
+No text on the display, in any state, should come out dimmer than about
+**0.38**, measured as the text's gray level (white = 1.0, `#ccc` = 0.8) times
+every opacity applied to it, its own and its ancestors'. Below that it stops
+being easily readable on the mirror. The floor may go up to 0.4 or 0.45 later,
+so treat 0.38 as a minimum, not a target.
+
+Opacities multiply, so check the worst combination, not each rule on its own.
+The lowest today is a non-urgent "~" arrival on a stale row: `#ccc` (0.8) ×
+untracked 0.6 × stale 0.8 ≈ 0.38, right at the floor. Dimming stale rows any
+further, or untracked arrivals, would break it.
+
 ## Comment style
 
 Comments use **semantic line breaks**: one sentence per line, no hard wrapping
